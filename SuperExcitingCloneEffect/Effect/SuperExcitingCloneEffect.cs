@@ -7,10 +7,13 @@ using System.ComponentModel.DataAnnotations;
 using YukkuriMovieMaker.Commons;
 using YukkuriMovieMaker.Exo;
 using YukkuriMovieMaker.Player.Video;
+using YukkuriMovieMaker.Plugin;
 using YukkuriMovieMaker.Plugin.Effects;
+using YukkuriMovieMaker.Project;
 
 namespace SuperExcitingCloneEffect.Effect
 {
+    [PluginDetails(AuthorName = "sinβ", ContentId = "sm47057628")]
     [VideoEffect(nameof(TextResource.Plugin_Name), [nameof(TextResource.Plugin_Category)],
         [nameof(TextResource.Plugin_Tag_1)],
         isAviUtlSupported: false, ResourceType = typeof(TextResource))]
@@ -34,6 +37,24 @@ namespace SuperExcitingCloneEffect.Effect
         public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices)
         {
             return new SuperExcitingCloneEffectProcessor(devices, this);
+        }
+
+        public override IEnumerable<string> GetFiles() => [.. ManagedItems.Select(x => x.GetFiles()).SelectMany(x => x)];
+
+        public override void ReplaceFile(string from, string to)
+        {
+            foreach (IFileItem item in ManagedItems)
+                item.ReplaceFile(from, to);
+        }
+
+        public override IEnumerable<TimelineResource> GetResources()
+        {
+            foreach (TimelineResource tr in base.GetResources())
+                yield return tr;
+
+            foreach (var item in ManagedItems)
+                foreach (TimelineResource tr_1 in item.GetResources())
+                    yield return tr_1;
         }
 
         protected override IEnumerable<IAnimatable> GetAnimatables() => [.. ManagedItems];
