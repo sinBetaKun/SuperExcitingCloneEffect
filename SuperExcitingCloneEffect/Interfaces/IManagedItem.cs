@@ -1,10 +1,11 @@
 ﻿using System.Collections.Immutable;
 using YukkuriMovieMaker.Commons;
 using YukkuriMovieMaker.Plugin.Effects;
+using YukkuriMovieMaker.Project;
 
 namespace SuperExcitingCloneEffect.Interfaces
 {
-    public interface IManagedItem : IAnimatable
+    public interface IManagedItem : IAnimatable, IFileItem
     {
         public int Depth { get; set; }
 

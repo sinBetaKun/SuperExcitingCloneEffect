@@ -60,6 +60,30 @@ namespace SuperExcitingCloneEffect.Classes
             Effects = YukkuriMovieMaker.Json.Json.GetClone(origin.Effects)!;
         }
 
+        public IEnumerable<string> GetFiles() => [.. Effects.Select(x => x.GetFiles()).SelectMany(x => x)];
+
+        public void ReplaceFile(string from, string to)
+        {
+            foreach (IFileItem item in Effects.OfType<IFileItem>())
+                item.ReplaceFile(from, to);
+        }
+
+        public IEnumerable<TimelineResource> GetResources()
+        {
+            foreach (IVideoEffect effect in Effects)
+            {
+                foreach (TimelineResource tr_1 in effect.GetResources())
+                    yield return tr_1;
+
+                if (ContentId.TryParses(effect.Remark, out ContentId[]? contentIds))
+                    foreach (ContentId contentId in contentIds)
+                        yield return TimelineResource.CreateFromContentId(contentId);
+
+                if (TimelineResource.TryCreateFromVideoEffect(effect, out TimelineResource? resource))
+                    yield return resource;
+            }
+        }
+
         protected override IEnumerable<IAnimatable> GetAnimatables()
             => [.. Effects];
     }

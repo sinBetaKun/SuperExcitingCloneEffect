@@ -14,7 +14,7 @@ namespace SuperExcitingCloneEffect.Classes
         private readonly AffineTransform2D transform;
         private readonly List<(IVideoEffect effect, IVideoEffectProcessor processor)> _chain = [];
         private ID2D1Image? _input;
-        private ID2D1Bitmap1 _empty;
+        private readonly ID2D1Bitmap1 _empty;
         private bool _isEmpty = false;
 
         public readonly IManagedItem Item;

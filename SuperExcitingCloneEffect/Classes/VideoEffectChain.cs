@@ -1,5 +1,4 @@
 ﻿using SuperExcitingCloneEffect.Interfaces;
-using System.Xml.Linq;
 using Vortice.Direct2D1;
 using Vortice.Direct2D1.Effects;
 using YukkuriMovieMaker.Commons;
@@ -12,7 +11,7 @@ namespace SuperExcitingCloneEffect.Classes
         private readonly IGraphicsDevicesAndContext _devices;
         private readonly AffineTransform2D transform;
         private ID2D1Image? _input;
-        private List<VideoEffectChainNode> _nodes = [];
+        private readonly List<VideoEffectChainNode> _nodes = [];
 
         public ID2D1Image Output;
 
